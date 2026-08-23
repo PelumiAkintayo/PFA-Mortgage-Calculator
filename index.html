@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mortgage Repayment Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Main container wrapper holding both the left form and right results panel -->
+  <main class="container">
+
+    <!-- left section containing the calculator user input controls -->
+    <section class="calculator">
+      <!-- title and reset button -->
+      <div class="header">
+        <h1>Mortgage Calculator</h1>
+        <button type="button" id="clearBtn">Clear All</button>
+      </div>
+
+      <!-- Main user input form -->
+      <form id="mortgage-form" novalidate>
+
+        <!-- Input group for the total mortgage loan amount -->  
+        <div class="group" id="group-amount">
+          <label for="amount">Mortgage Amount</label>
+          <div class="input-box prefix">
+            <span>£</span>
+            <input type="number" id="amount" step="any">
+          </div>
+          <span class="error-msg">This field is required</span>
+        </div>
+
+        <!-- Row wrapper to place mortgage term and interest rate side-by-side -->
+        <div class="row">
+          <!-- Input group for the duration of the mortgage -->
+          <div class="group" id="group-term">
+            <label for="term">Mortgage Term</label>
+            <div class="input-box suffix">
+              <input type="number" id="term" step="any">
+              <span>years</span>
+            </div>
+            <span class="error-msg">This field is required</span>
+          </div>
+
+          <!-- Input group for the annual interest rate percentage -->
+          <div class="group" id="group-rate">
+            <label for="rate">Interest Rate</label>
+            <div class="input-box suffix">
+              <input type="number" id="rate" step="0.01">
+              <span>%</span>
+            </div>
+            <span class="error-msg">This field is required</span>
+          </div>
+        </div>
+
+        <!-- Selection group for choosing the type of mortgage structure -->
+        <div class="group" id="group-type">
+          <label>Mortgage Type</label>
+
+          <!-- Radio option for standard capital repayment -->
+          <label class="radio-box">
+            <input type="radio" name="type" value="repayment">
+            <span>Repayment</span>
+          </label>
+
+          <!-- Radio option for interest-only payments -->
+          <label class="radio-box">
+            <input type="radio" name="type" value="interest-only">
+            <span>Interest Only</span>
+          </label>
+
+          <span class="error-msg">This field is required</span>
+        </div>
+
+
+
+        <!-- Submission button to trigger calculation logic -->
+        <button type="submit" class="btn-submit">
+          <svg xmlns="http://w3.org" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path fill="#122F40" d="M18.75 2.25H5.25A2.25 2.25 0 0 0 3 4.5v15a2.25 2.25 0 0 0 2.25 2.25h13.5A2.25 2.25 0 0 0 21 19.5v-15a2.25 2.25 0 0 0-2.25-2.25Zm-12 3h10.5v3H6.75v-3Zm2.25 7.5H6.75v-2.25h2.25V12.75Zm0 3.75H6.75v-2.25h2.25V16.5Zm3.75-3.75h-2.25v-2.25h2.25V12.75Zm0 3.75h-2.25v-2.25h2.25V16.5Zm3.75 0h-2.25v-2.25h2.25V16.5Zm0-3.75h-2.25v-2.25h2.25V12.75Z"/>
+          </svg>
+          Calculate Repayments
+        </button>
+
+      </form>
+    </section>
+
+    <!-- Right section containing the output display panel -->
+    <section class="results">
+
+      <!-- Default placeholder view shown before any calculations are made -->
+      <div class="empty-state" id="empty-state">
+        <img src="images/illustration-empty.svg" alt="Calculator Illustration">
+        <h2>Results shown here</h2>
+        <p>Complete the form and click "calculate repayments" to see what your monthly repayments would be.</p>
+      </div>
+
+      <!-- Active results view hidden by default until form submission -->
+      <div class="completed-state hidden" id="completed-state">
+        <h2>Your results</h2>
+        <p>Your results are shown below based on the information you provided. To adjust the results, edit the form and click "calculate repayments" again.</p>
+
+        <!-- Card wrapper highlighting calculated financial figures -->
+        <div class="result-card">
+          <h4>Your monthly repayments</h4>
+          <h1 id="monthly-result">£0.00</h1>
+
+          <h4>Total you'll repay over the term</h4>
+          <h3 id="total-result">£0.00</h3>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

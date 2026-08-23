@@ -1,0 +1,282 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Centers the entire layout in the middle of the viewport with a background tone */
+body {
+    min-height: 100vh;
+    background-color: #E4F4FD;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: #4f6171;
+}
+
+/*MAIN STRUCTURAL CONTAINER*/
+
+
+/* Defines the main two-column grid card layout wrapper */
+.container {
+    width: 100%;
+    max-width: 960px;
+    background-color: #FFFFFF;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.05);
+    margin: 20px;
+}
+
+/*LEFT PANEL - FORM SECTION STYLES/*
+
+
+Padding and background container styling for the interactive inputs */
+.calculator {
+    padding: 40px;
+    background-color: #FFFFFF;
+}
+
+/* Header layout containing the title and clear action button */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    font-size: 24px;
+    color: #122b3d;
+    font-weight: bold;
+}
+
+.header a,
+.header button {
+    background: none;
+    border: none;
+    color: #4f6171;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.header a:hover,
+.header button:hover {
+    color: #122b3d;
+}
+
+/* Spacing rules for each distinct form field block */
+.group {
+    margin-bottom: 24px;
+}
+
+.group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4f6171;
+    margin-bottom: 10px;
+}
+
+/* Layout helper to place elements side-by-side in equal columns */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/*iNPUT WRAPPERS (£, years, %)*/
+
+
+/* Container styling that binds text prefixes/suffixes directly to inputs */
+.input-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #4f6171;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.input-box span {
+    background-color: #E4F4FD;
+    color: #4f6171;
+    font-weight: bold;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #122b3d;
+    width: 100%;
+}
+
+/*RADIO SELECTION STYLES */
+
+/* Styled boxes for choosing mortgage type */
+.radio-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #4f6171;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #122b3d;
+}
+
+/* active modifier styling applied with JavaScript when selected */
+.radio-box.active {
+    background-color: #FFFBD6;
+    border: 1px solid #D8DE2C;
+}
+
+.radio-box input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/*SUBMIT BUTTON STYLES*/
+
+/* call-to-action button used to process calculations */
+button[type="submit"],
+.btn-submit {
+    width: 100%;
+    max-width: 320px;
+    background-color: #D8DE2C;
+    color: #122b3d;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button[type="submit"]:hover,
+.btn-submit:hover {
+    background-color: #e5eb46;
+}
+
+/* RIGHT PANEL - RESULTS SECTION STYLES */
+
+/* Dark-themed panel displaying status views and calculation output cards */
+.results {
+    background-color: #122b3d;
+    color: #FFFFFF;
+    padding: 40px;
+    border-bottom-left-radius: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Utility class used to toggle element visibility */
+.hidden {
+    display: none !important;
+}
+
+/* Empty initial state text and illustration formatting */
+.empty,
+.empty-state {
+    text-align: center;
+}
+
+.empty img,
+.empty-state img {
+    width: 190px;
+    margin-bottom: 20px;
+}
+
+.empty h2,
+.empty-state h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: #FFFFFF;
+}
+
+.empty p,
+.empty-state p {
+    color: #8fa8b6;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Layout card container for presenting final calculated metrics */
+.completed-state h2 {
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.completed-state p {
+    color: #8fa8b6;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 32px;
+}
+
+.result-card {
+    background-color: #0c1c27;
+    border-top: 4px solid #D8DE2C;
+    border-radius: 8px;
+    padding: 32px;
+}
+
+.result-card h4 {
+    color: #8fa8b6;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.result-card h1,
+.result-card .monthly-repayment {
+    color: #D8DE2C;
+    font-size: 52px;
+    font-weight: bold;
+    margin-bottom: 32px;
+}
+
+.result-card hr {
+    border: none;
+    border-top: 1px solid #1f3d51;
+    margin-bottom: 32px;
+}
+
+.result-card h3 {
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+.input-box span {
+    user-select: none;   
+}
+
+.error-msg{
+    color: red;
+    display: none;
+}
